@@ -127,7 +127,7 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
                 min_byte_1 = byte_1
             if byte_1 > max_byte_1:
                 max_byte_1 = byte_1
-            if byte_2 < min_byte_2:v
+            if byte_2 < min_byte_2:
                 min_byte_2 = byte_2
             if byte_2 > max_byte_2:
                 max_byte_2 = byte_2
