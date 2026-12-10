@@ -20,6 +20,10 @@ _UINT16_MAX_VALUE = 0xFFFF
 class PcfBdfEncodings(UserDict[int, int], PcfTable):
     NO_ENCODING: Final = _UINT16_MAX_VALUE
     NO_GLYPH_INDEX: Final = _UINT16_MAX_VALUE
+    min_byte_2: int = 0
+    max_byte_2: int = 0
+    min_byte_1: int = 0
+    max_byte_1: int = 0
 
     @classmethod
     def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
@@ -43,6 +47,10 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
             table_format=table_format,
             default_char=default_char,
         )
+        encodings.min_byte_2 = min_byte_2
+        encodings.max_byte_2 = max_byte_2
+        encodings.min_byte_1 = min_byte_1
+        encodings.max_byte_1 = max_byte_1
         if min_byte_1 == max_byte_1 == 0:
             for encoding in range(min_byte_2, max_byte_2 + 1):
                 glyph_index = glyph_indices[encoding - min_byte_2]
@@ -119,7 +127,7 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
                 min_byte_1 = byte_1
             if byte_1 > max_byte_1:
                 max_byte_1 = byte_1
-            if byte_2 < min_byte_2:
+            if byte_2 < min_byte_2:v
                 min_byte_2 = byte_2
             if byte_2 > max_byte_2:
                 max_byte_2 = byte_2
